@@ -3,6 +3,7 @@ target/
 !KvizPraksaAluntisTimLuna/.mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
+kviz_log
 
 ### STS ###
 .apt_generated
