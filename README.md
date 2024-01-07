@@ -1,4 +1,4 @@
-# Zoran
+# Pokretanje Spring Boot projekta
 Prilikom pokretanja Spring Boot projekta, **uskladiti password u application.properties**.
 Postavljen je **port 9000**
 
