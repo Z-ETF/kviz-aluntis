@@ -10,7 +10,7 @@
     </parent>
     <groupId>com.example</groupId>
     <artifactId>KvizLuna0_1</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
+    <version>0.0.2-SNAPSHOT</version>
     <name>KvizLuna0.1</name>
     <description>KvizLuna0.1</description>
     <properties>
