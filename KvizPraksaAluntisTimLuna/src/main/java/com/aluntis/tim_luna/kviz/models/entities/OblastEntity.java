@@ -4,9 +4,7 @@ import com.aluntis.tim_luna.kviz.base.BaseEntity;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
-
 import java.util.List;
-import java.util.Objects;
 
 @Data
 @Entity

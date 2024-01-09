@@ -5,7 +5,6 @@ import lombok.Data;
 @Data
 public class SpajalicaPitanjeRequest {
     
-    private Integer id;
     private String tekstPitanja;
     private String spojkaLijeva1;
     private String spojkaDesna1;

@@ -4,6 +4,7 @@ target/
 !**/src/main/**/target/
 !**/src/test/**/target/
 kviz_log
+napomene.txt
 
 ### STS ###
 .apt_generated

@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.*;
 import java.io.Serializable;
 import java.util.List;
 
+
 public abstract class CrudController<ID extends Serializable, REQ, RESP> {
     
     private final Class<RESP> respClass;

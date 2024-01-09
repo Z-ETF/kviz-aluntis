@@ -4,6 +4,7 @@ import com.aluntis.tim_luna.kviz.base.BaseEntity;
 import jakarta.persistence.*;
 import lombok.*;
 
+
 @Data
 @Entity
 @Table(name = "multiple _choice_pitanje")
