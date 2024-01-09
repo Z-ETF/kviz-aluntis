@@ -7,7 +7,6 @@ import com.aluntis.tim_luna.kviz.repositories.TrueFalsePitanjeEntityRepository;
 import com.aluntis.tim_luna.kviz.services.TrueFalsePitanjeService;
 import jakarta.transaction.Transactional;
 import org.modelmapper.ModelMapper;
-import org.springframework.boot.Banner;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
