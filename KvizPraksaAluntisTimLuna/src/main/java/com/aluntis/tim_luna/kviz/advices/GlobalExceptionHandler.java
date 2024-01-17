@@ -1,8 +1,11 @@
 package com.aluntis.tim_luna.kviz.advices;
 
+import com.aluntis.tim_luna.kviz.exceptions.AccessDeniedException;
 import com.aluntis.tim_luna.kviz.exceptions.BadRequestException;
+import com.aluntis.tim_luna.kviz.exceptions.ForbiddenException;
 import com.aluntis.tim_luna.kviz.exceptions.NotFoundException;
 import org.springframework.http.HttpStatus;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseBody;
@@ -24,4 +27,13 @@ public class GlobalExceptionHandler {
     public String handleBadRequestException(BadRequestException ex) {
         return ex.getMessage();
     }
+    
+    @ExceptionHandler(ForbiddenException.class)
+    @ResponseStatus(HttpStatus.FORBIDDEN)
+    @ResponseBody
+    public String handleForbiddenRequestException(ForbiddenException ex){
+        return ex.getMessage();
+    }
+    
+    
 }

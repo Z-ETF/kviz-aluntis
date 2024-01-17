@@ -12,10 +12,7 @@ import org.springframework.stereotype.Service;
 @Transactional
 public class SingleChoicePitanjeImpl extends CrudJpaService<SingleChoicePitanjeEntity, Integer> implements SingleChoicePitanjeService {
     
-    //private SingleChoicePitanjeEntityRepository repository;
-    
-    public SingleChoicePitanjeImpl(SingleChoicePitanjeEntityRepository repository, ModelMapper modelMapper){
-        super(repository, SingleChoicePitanjeEntity.class, modelMapper);
-        //this.repository = repository
+    public SingleChoicePitanjeImpl(SingleChoicePitanjeEntityRepository singleChoicePitanjeEntityRepository, ModelMapper modelMapper){
+        super(singleChoicePitanjeEntityRepository, SingleChoicePitanjeEntity.class, modelMapper);
     }
 }
