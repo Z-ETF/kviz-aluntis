@@ -1,6 +1,6 @@
 HELP.md
 target/
-!target/*.jar  # Un-ignore all .jar files in the target folder
+!target/**/*.jar  # Un-ignore all .jar files in the target folder and its subdirectories
 kviz_log
 napomene.txt
 
