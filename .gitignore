@@ -1,6 +1,6 @@
 HELP.md
 target/
-!target/**/*.jar  # Un-ignore all .jar files in the target folder and its subdirectories
+!target/KvizLuna0_1-0.0.3-SNAPSHOT.jar  # Un-ignore all .jar files in the target folder and its subdirectories
 kviz_log
 napomene.txt
 

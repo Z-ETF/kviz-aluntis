@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -46,9 +47,15 @@ public class SecurityConfig {
                                 .requestMatchers(HttpMethod.GET, "/user").hasAnyAuthority("2")
                                 .anyRequest().authenticated()
                 )
-                
-                .formLogin(formLogin -> formLogin
-                        .successHandler(customAuthenticationSuccessHandler()))
+               //httpBasic i csrf().disable ako zelim da imam basic authentification. formLogin je drugi tip autentifikacije
+                //U Postman-u se pod Authorization bira Basic Auth, i unese username i password.
+                .httpBasic(Customizer.withDefaults())
+                .csrf().disable()
+
+/*                //kada .csrf disejblujem, onda prolazi request samo sa username i password u In the 'Body' tab, select x-www-form-urlencoded.
+                http.csrf(csrf -> csrf.disable()).
+                        formLogin(formLogin -> formLogin
+                        .successHandler(customAuthenticationSuccessHandler()));*/
                 
                 .exceptionHandling(ex -> ex.accessDeniedHandler(new CustomAccessDeniedHandler()))
                 .headers(headers -> {
@@ -61,6 +68,7 @@ public class SecurityConfig {
                         .invalidateHttpSession(true)
                         .deleteCookies("JSESSIONID")
                 );
+                
         
         
         return http.build();
