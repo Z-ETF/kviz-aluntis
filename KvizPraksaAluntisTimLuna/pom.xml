@@ -9,10 +9,10 @@
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>com.example</groupId>
-    <artifactId>KvizLuna0_1</artifactId>
-    <version>0.0.3-SNAPSHOT</version>
-    <name>KvizLuna0.1</name>
-    <description>KvizLuna0.1</description>
+    <artifactId>KvizLuna0_6</artifactId>
+    <version>0.6.0-SNAPSHOT</version>
+    <name>KvizLuna0.6</name>
+    <description>KvizLuna0.6</description>
     <properties>
         <java.version>17</java.version>
     </properties>
