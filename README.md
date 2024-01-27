@@ -8,7 +8,8 @@ Prije pokretanja projekta, preporuka je da uradite unutar pom.xml **Maven => Rel
 
 **API dokumentacija** je dostupna i u okviru Postman-a za FRONT, QA tim (ako neko ne može pokrenuti Spring Boot projekat): https://documenter.getpostman.com/view/20350383/2s9YsJBXdw
 
-**JAR** fajl je dostupan. Komanda za pokretanje kroz cmd: java -jar KvizLuna0_1-0.0.2-SNAPSHOT.jar
+**JAR** fajl je dostupan u back/KvizPraksaAluntisTimLuna/target
+KvizLuna0_1-0.0.3-SNAPSHOT.jar. Komanda za pokretanje kroz cmd: java -jar KvizLuna0_1-0.0.3-SNAPSHOT.jar
 (Potrebno je instalirati **JRE**)
 
 

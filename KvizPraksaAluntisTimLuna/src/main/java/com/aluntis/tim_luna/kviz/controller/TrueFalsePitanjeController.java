@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/tf-pitanje")
+@RequestMapping("admins-management/tf-pitanje")
 public class TrueFalsePitanjeController extends CrudController<Integer, TrueFalsePitanjeRequest, TrueFalsePitanje> {
     
     private final TrueFalsePitanjeService trueFalsePitanjeService;

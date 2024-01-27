@@ -12,8 +12,6 @@ import org.springframework.stereotype.Service;
 @Transactional
 public class OblastImpl extends CrudJpaService<OblastEntity, Integer> implements OblastService {
     
-    //private OblastEntityRepository repository;
-    
     public OblastImpl(OblastEntityRepository repository, ModelMapper modelMapper) {
         super(repository, OblastEntity.class, modelMapper);
     }

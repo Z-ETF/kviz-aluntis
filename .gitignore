@@ -1,8 +1,6 @@
 HELP.md
 target/
-!KvizPraksaAluntisTimLuna/.mvn/wrapper/maven-wrapper.jar
-!**/src/main/**/target/
-!**/src/test/**/target/
+!target/KvizLuna0_1-0.0.3-SNAPSHOT.jar  # Un-ignore all .jar files in the target folder and its subdirectories
 kviz_log
 napomene.txt
 
