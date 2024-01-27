@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 
 @RestController
-@RequestMapping("/roles")
+@RequestMapping("admins-management/roles")
 public class RolesController extends CrudController<Integer, RolesRequest, Roles> {
     
     public RolesController(RolesService rolesService){

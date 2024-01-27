@@ -7,7 +7,7 @@ import com.aluntis.tim_luna.kviz.services.UsersService;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/users")
+@RequestMapping("admins-management/users")
 public class UsersController extends CrudController<Integer, UsersRequest, Users> {
     
     public UsersService usersService;

@@ -12,5 +12,6 @@ public class Users {
     private String password;
     private String username;
     private Boolean enabled;
+    private Integer score;
     private String rolesGrupa;
 }

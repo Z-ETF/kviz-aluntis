@@ -43,8 +43,8 @@ public class SecurityConfig {
                 .authorizeHttpRequests(authorizeRequests ->
                         authorizeRequests
                                 .requestMatchers("/sign-in/**").permitAll()
-                                .requestMatchers(HttpMethod.GET, "/admin").hasAnyAuthority("1")
-                                .requestMatchers(HttpMethod.GET, "/user").hasAnyAuthority("2")
+                                .requestMatchers(HttpMethod.GET, "/admins-management/**").hasAnyAuthority("1")
+                                .requestMatchers(HttpMethod.GET, "/users-play/**").hasAnyAuthority("2")
                                 .anyRequest().authenticated()
                 )
                //httpBasic i csrf().disable ako zelim da imam basic authentification. formLogin je drugi tip autentifikacije

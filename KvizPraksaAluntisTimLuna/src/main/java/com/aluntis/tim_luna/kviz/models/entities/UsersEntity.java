@@ -30,7 +30,11 @@ public class UsersEntity implements BaseEntity<Integer> {
     @Basic
     @Column(name = "enabled", nullable = false)
     private Boolean enabled;
+    @Basic
+    @Column(name = "score", nullable = false)
+    private Integer score; //Skupljanje bodova
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "roles_id", referencedColumnName = "id", nullable = false)
     private RolesEntity roles;
+    
 }

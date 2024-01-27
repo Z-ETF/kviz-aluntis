@@ -11,5 +11,6 @@ public class UsersRequest {
     private String password;
     private String username;
     private Boolean enabled;
+    private Integer score;
     private Integer rolesId;
 }
