@@ -15,7 +15,7 @@ public class OblastEntity implements BaseEntity<Integer> {
     @Column(name = "id", nullable = false)
     private Integer id;
     @Basic
-    @Column(name = "naziv", nullable = false, length = 255)
+    @Column(name = "naziv", nullable = false, length = 255, unique = true)
     private String naziv;
     @Basic
     @Column(name = "opis", nullable = true, length = 255)

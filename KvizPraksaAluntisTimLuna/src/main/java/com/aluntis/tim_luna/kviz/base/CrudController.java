@@ -1,6 +1,7 @@
 package com.aluntis.tim_luna.kviz.base;
 
 import com.aluntis.tim_luna.kviz.exceptions.BadRequestException;
+import com.aluntis.tim_luna.kviz.exceptions.ConflictException;
 import com.aluntis.tim_luna.kviz.exceptions.NotFoundException;
 import com.aluntis.tim_luna.kviz.models.questions.AnswerResponse;
 import com.aluntis.tim_luna.kviz.models.questions.TrueFalsePitanjeAnswer;
@@ -11,6 +12,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
 import java.io.Serializable;
+import java.sql.SQLIntegrityConstraintViolationException;
 import java.util.List;
 
 public abstract class CrudController<ID extends Serializable, REQ, RESP> {
@@ -27,8 +29,8 @@ public abstract class CrudController<ID extends Serializable, REQ, RESP> {
 //CREATE
     @PostMapping()
     @ResponseStatus(HttpStatus.CREATED)
-    public RESP insert(@RequestBody REQ object) throws NotFoundException, BadRequestException {
-        return crudService.insert(object, respClass);
+    public RESP insert(@RequestBody REQ object) throws NotFoundException, BadRequestException, ConflictException, SQLIntegrityConstraintViolationException {
+            return crudService.insert(object, respClass);
     }
 //READ
     @GetMapping("/{id}")
@@ -43,7 +45,7 @@ public abstract class CrudController<ID extends Serializable, REQ, RESP> {
 //UPDATE
     @PutMapping("/{id}")
     @ResponseStatus(HttpStatus.ACCEPTED)
-    public RESP update(@PathVariable ID id, @RequestBody REQ object) throws NotFoundException, BadRequestException {
+    public RESP update(@PathVariable ID id, @RequestBody REQ object) throws NotFoundException, BadRequestException, ConflictException, SQLIntegrityConstraintViolationException {
         return crudService.update(id, object, respClass);
     }
     

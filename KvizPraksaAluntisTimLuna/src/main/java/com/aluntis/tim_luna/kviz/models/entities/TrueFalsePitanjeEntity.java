@@ -14,7 +14,7 @@ public class TrueFalsePitanjeEntity implements BaseEntity<Integer> {
     @Column(name = "id", nullable = false)
     private Integer id;
     @Basic
-    @Column(name = "teskt_pitanja", nullable = false, length = 255)
+    @Column(name = "teskt_pitanja", nullable = false, length = 255, unique = true)
     private String tesktPitanja;
     @Basic
     @Column(name = "slika", nullable = true, length = 4096)

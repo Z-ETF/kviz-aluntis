@@ -14,7 +14,7 @@ public class SpajalicaPitanjeEntity implements BaseEntity<Integer> {
     @Column(name = "id", nullable = false)
     private Integer id;
     @Basic
-    @Column(name = "tekst_pitanja", nullable = false, length = 4096)
+    @Column(name = "tekst_pitanja", nullable = false, length = 191, unique = true)
     private String tekstPitanja;
     @Basic
     @Column(name = "spojka_lijeva_1", nullable = false, length = 45)

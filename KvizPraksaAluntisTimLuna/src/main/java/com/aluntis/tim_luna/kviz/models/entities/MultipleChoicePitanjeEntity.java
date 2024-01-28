@@ -14,7 +14,7 @@ public class MultipleChoicePitanjeEntity implements BaseEntity<Integer> {
     @Column(name = "id", nullable = false)
     private Integer id; //Bilo Object type, pa sam prebacio Integer
     @Basic
-    @Column(name = "tekst_pitanja", nullable = false, length = 4096)
+    @Column(name = "tekst_pitanja", nullable = false, length = 191, unique = true)
     private String tekstPitanja;
     @Basic
     @Column(name = "slika", nullable = true, length = 1024)

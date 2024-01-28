@@ -16,7 +16,7 @@ public class RolesEntity implements BaseEntity<Integer> {
     @Column(name = "id", nullable = false)
     private Integer id;
     @Basic
-    @Column(name = "grupa", nullable = false, length = 45)
+    @Column(name = "grupa", nullable = false, length = 45, unique = true)
     private String grupa;
     @OneToMany(mappedBy = "roles")
     @JsonIgnore

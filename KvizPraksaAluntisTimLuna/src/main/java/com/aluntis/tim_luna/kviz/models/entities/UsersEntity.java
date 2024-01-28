@@ -13,7 +13,7 @@ public class UsersEntity implements BaseEntity<Integer> {
     @Column(name = "id", nullable = false)
     private Integer id;
     @Basic
-    @Column(name = "email", nullable = false, length = 45)
+    @Column(name = "email", nullable = false, length = 45, unique = true)
     private String email;
     @Basic
     @Column(name = "ime", nullable = false, length = 45)
@@ -25,7 +25,7 @@ public class UsersEntity implements BaseEntity<Integer> {
     @Column(name = "password", nullable = false, length = 60)
     private String password;
     @Basic
-    @Column(name = "username", nullable = false, length = 60)
+    @Column(name = "username", nullable = false, length = 60, unique = true)
     private String username;
     @Basic
     @Column(name = "enabled", nullable = false)
