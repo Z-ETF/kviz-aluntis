@@ -12,6 +12,12 @@ public class SpajalicaPitanjeQuestion {
     private List<String> mjesaneSpojkeLijevo;
     private List<String> mjesaneSpojkeDesno;
     
+    // No-argument constructor
+    public SpajalicaPitanjeQuestion() {
+        // No-body needed, but you can initialize fields if necessary
+    }
+    
+    // All-arguments constructor
     public SpajalicaPitanjeQuestion(Integer id, String tekstPitanja, List<String> mjesaneSpojkeLijevo, List<String> mjesaneSpojkeDesno) {
         this.id = id;
         this.tekstPitanja = tekstPitanja;

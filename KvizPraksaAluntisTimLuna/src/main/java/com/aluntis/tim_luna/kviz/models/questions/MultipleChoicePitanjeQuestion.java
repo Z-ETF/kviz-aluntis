@@ -14,5 +14,7 @@ public class MultipleChoicePitanjeQuestion {
     private String odgovor4;
     private String odgovor5;
     private String odgovor6;
-
+    private String oblastNaziv;
+    
+    
 }

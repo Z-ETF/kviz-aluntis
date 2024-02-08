@@ -1,6 +1,8 @@
 package com.aluntis.tim_luna.kviz.models.entities;
 
 import com.aluntis.tim_luna.kviz.base.BaseEntity;
+import com.aluntis.tim_luna.kviz.base.IOblastEntity;
+import com.aluntis.tim_luna.kviz.base.Identifiable;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -8,7 +10,7 @@ import lombok.*;
 @Data
 @Entity
 @Table(name = "true_false_pitanje")
-public class TrueFalsePitanjeEntity implements BaseEntity<Integer> {
+public class TrueFalsePitanjeEntity implements BaseEntity<Integer>, Identifiable, IOblastEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id", nullable = false)
@@ -25,5 +27,15 @@ public class TrueFalsePitanjeEntity implements BaseEntity<Integer> {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "oblast_id", referencedColumnName = "id", nullable = false)
     private OblastEntity oblast;
+    
+    @Override
+    public Integer getId(){
+        return id;
+    }
+    
+    @Override
+    public OblastEntity getOblast(){
+        return this.oblast;
+    }
     
 }

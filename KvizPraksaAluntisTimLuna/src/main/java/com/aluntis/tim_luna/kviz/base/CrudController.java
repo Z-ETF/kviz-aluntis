@@ -42,6 +42,8 @@ public abstract class CrudController<ID extends Serializable, REQ, RESP> {
     public List<RESP> findAll(){
         return crudService.findAll(respClass);
     }
+    
+
 //UPDATE
     @PutMapping("/{id}")
     @ResponseStatus(HttpStatus.ACCEPTED)

@@ -46,6 +46,7 @@ public class CrudJpaService <E extends BaseEntity<ID>, ID extends Serializable> 
                 .map(e -> modelMapper.map(e, resultDtoClass))
                 .collect(Collectors.toList());
     }
+    
 
     public E findEntityById(ID id){
         return repository.findById(id).orElseThrow(NotFoundException::new);
@@ -56,7 +57,9 @@ public class CrudJpaService <E extends BaseEntity<ID>, ID extends Serializable> 
         return modelMapper.map(findEntityById(id), resultDtoClass);
     }
     
-//UPDATE
+    
+    
+    //UPDATE
     @Override
     public <T, U> T update(ID id, U object, Class<T> resultDtoClass) {
         if(!repository.existsById(id))

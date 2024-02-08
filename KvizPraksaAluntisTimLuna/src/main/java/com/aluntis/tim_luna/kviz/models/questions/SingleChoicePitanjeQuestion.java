@@ -12,4 +12,6 @@ public class SingleChoicePitanjeQuestion {
     private String odgovor2;
     private String odgovor3;
     private String odgovor4;
+    private String oblastNaziv;
+    
 }
