@@ -9,6 +9,9 @@ import com.aluntis.tim_luna.kviz.repositories.UsersEntityRepository;
 import com.aluntis.tim_luna.kviz.services.UsersService;
 import jakarta.transaction.Transactional;
 import org.modelmapper.ModelMapper;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -17,6 +20,8 @@ public class UsersImpl extends CrudJpaService<UsersEntity, Integer> implements U
     
     public final UsersEntityRepository usersEntityRepository;
     private final ModelMapper modelMapper;
+    
+    private final PasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
     
     public UsersImpl(UsersEntityRepository usersEntityRepository, ModelMapper modelMapper){
         super(usersEntityRepository, UsersEntity.class, modelMapper);
@@ -51,6 +56,18 @@ public class UsersImpl extends CrudJpaService<UsersEntity, Integer> implements U
             throw new NotFoundException("User not found");
         }
     }
+    
+    @Override
+    public boolean validateCredentials(String username, String password) {
+        UsersEntity usersEntity = usersEntityRepository.findByUsername(username);
+        if (usersEntity != null && passwordEncoder.matches(password, usersEntity.getPassword())) {
+            return true; // Credentials are valid
+        }
+        return false; // Invalid credentials
+    }
+    
+    
+
     
     
 }

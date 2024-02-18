@@ -2,7 +2,6 @@ package com.aluntis.tim_luna.kviz.controller.playgame;
 
 import com.aluntis.tim_luna.kviz.base.CrudController;
 import com.aluntis.tim_luna.kviz.base.QuestionService;
-import com.aluntis.tim_luna.kviz.models.entities.SingleChoicePitanjeEntity;
 import com.aluntis.tim_luna.kviz.models.questions.AnswerResponse;
 import com.aluntis.tim_luna.kviz.models.questions.SingleChoicePitanjeAnswer;
 import com.aluntis.tim_luna.kviz.models.questions.SingleChoicePitanjeQuestion;
@@ -14,12 +13,10 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("users-play/sc-play")
 public class PlaySingleChoicePitanjeController extends CrudController<Integer, SingleChoicePitanjeAnswer, SingleChoicePitanjeQuestion> {
     
-    private final QuestionService<SingleChoicePitanjeAnswer, SingleChoicePitanjeEntity, SingleChoicePitanjeQuestion> questionService;
+    private final QuestionService<SingleChoicePitanjeAnswer, SingleChoicePitanjeQuestion> questionService;
     
     public PlaySingleChoicePitanjeController(SingleChoicePitanjeService singleChoicePitanjeService,
-                                             QuestionService<SingleChoicePitanjeAnswer,
-                                                     SingleChoicePitanjeEntity,
-                                                     SingleChoicePitanjeQuestion> questionService) {
+                                             QuestionService<SingleChoicePitanjeAnswer, SingleChoicePitanjeQuestion> questionService) {
         super(singleChoicePitanjeService, SingleChoicePitanjeQuestion.class);
         this.questionService = questionService;
     }

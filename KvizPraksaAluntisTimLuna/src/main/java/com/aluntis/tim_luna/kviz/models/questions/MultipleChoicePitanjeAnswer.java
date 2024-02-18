@@ -1,13 +1,13 @@
 package com.aluntis.tim_luna.kviz.models.questions;
 
-import com.aluntis.tim_luna.kviz.base.Identifiable;
+import com.aluntis.tim_luna.kviz.base.BaseEntity;
 import lombok.Data;
 
 @Data
-public class MultipleChoicePitanjeAnswer implements Identifiable {
+public class MultipleChoicePitanjeAnswer implements BaseEntity<Integer> {
     
     private Integer id;
-    private String tacanOdgovor;
+    private String odgovorIgraca;
     
     @Override
     public Integer getId(){

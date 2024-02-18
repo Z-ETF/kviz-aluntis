@@ -5,7 +5,9 @@ import lombok.Data;
 @Data
 public class UsersScore {
     
+/*
     private Integer id;
+*/
     private String username;
     private Integer score;
 }

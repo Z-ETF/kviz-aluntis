@@ -1,9 +1,12 @@
 package com.aluntis.tim_luna.kviz.controller.playgame;
 
 import com.aluntis.tim_luna.kviz.base.CrudController;
+import com.aluntis.tim_luna.kviz.models.questions.UserNamePass;
 import com.aluntis.tim_luna.kviz.models.questions.UsersInformation;
 import com.aluntis.tim_luna.kviz.models.questions.UsersScore;
 import com.aluntis.tim_luna.kviz.services.UsersService;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -27,6 +30,17 @@ public class PlayUserController extends CrudController<Integer, UsersScore, User
     public UsersInformation resetScore(@RequestBody UsersScore usersScore){
          return usersService.resetUserScore(usersScore);
     }
+    
+    @PostMapping("/login")
+    public ResponseEntity<?> login(@RequestBody UserNamePass userNamePass) {
+        boolean isValid = usersService.validateCredentials(userNamePass.getUsername(), userNamePass.getPassword());
+        if (isValid) {
+            return ResponseEntity.ok().body("Login successful");
+        } else {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid username or password");
+        }
+    }
+    
     
     
 }

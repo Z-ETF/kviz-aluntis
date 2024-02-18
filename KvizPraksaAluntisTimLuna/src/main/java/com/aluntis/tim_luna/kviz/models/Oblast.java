@@ -8,5 +8,5 @@ public class Oblast {
     private Integer id;
     private String naziv;
     private String opis;
-    private Byte aktivno;
+    private Boolean aktivno;
 }

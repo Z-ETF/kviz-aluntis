@@ -1,13 +1,12 @@
 package com.aluntis.tim_luna.kviz.repositories;
 
-import com.aluntis.tim_luna.kviz.base.IOblastEntity;
+import com.aluntis.tim_luna.kviz.base.BaseOblastEntity;
 import org.springframework.data.repository.NoRepositoryBean;
 
 import java.util.List;
 
 @NoRepositoryBean
-public interface QuestionRepository<T extends IOblastEntity, ID> extends GenericRepository<T, ID>{
+public interface QuestionRepository<T extends BaseOblastEntity, ID> extends GenericRepository<T, ID>{
     
-    
-    <T> List<T> findAllPitanjaByOblastId(ID id);
+    List<T> findAllPitanjaByOblastId(ID id);
 }

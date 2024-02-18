@@ -4,7 +4,6 @@ import com.aluntis.tim_luna.kviz.repositories.QuestionRepository;
 import jakarta.transaction.Transactional;
 import lombok.Getter;
 import org.modelmapper.ModelMapper;
-import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.io.Serializable;
 import java.util.List;
@@ -12,7 +11,7 @@ import java.util.stream.Collectors;
 
 @Transactional
 @Getter
-public class GenericJpaService <E extends BaseEntity<ID> & IOblastEntity, ID extends Serializable> extends CrudJpaService<E, ID> implements GenericService<ID>{
+public class GenericJpaService <E extends BaseEntity<ID> & BaseOblastEntity, ID extends Serializable> extends CrudJpaService<E, ID> implements GenericService<ID>{
     
     private final QuestionRepository<E, ID> questionRepository;
     private final ModelMapper modelMapper;

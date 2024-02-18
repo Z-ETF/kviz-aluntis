@@ -3,17 +3,13 @@ package com.aluntis.tim_luna.kviz.services.impl.questionimpl;
 import com.aluntis.tim_luna.kviz.base.QuestionServiceImpl;
 import com.aluntis.tim_luna.kviz.exceptions.NotFoundException;
 import com.aluntis.tim_luna.kviz.models.entities.SpajalicaPitanjeEntity;
-import com.aluntis.tim_luna.kviz.models.questions.AnswerResponse;
 import com.aluntis.tim_luna.kviz.models.questions.SpajalicaPairs;
 import com.aluntis.tim_luna.kviz.models.questions.SpajalicaPitanjeAnswer;
 import com.aluntis.tim_luna.kviz.models.questions.SpajalicaPitanjeQuestion;
 import com.aluntis.tim_luna.kviz.repositories.SpajalicaPitanjeEntityRepository;
 import com.aluntis.tim_luna.kviz.services.UsersService;
 import org.modelmapper.ModelMapper;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.RequestBody;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -21,15 +17,13 @@ import java.util.Collections;
 import java.util.List;
 
 @Service
-public class SpajalicaQuestionServiceImpl extends QuestionServiceImpl<SpajalicaPitanjeAnswer, SpajalicaPitanjeEntity, SpajalicaPitanjeQuestion> {
+public class SpajalicaQuestionServiceImpl extends QuestionServiceImpl<SpajalicaPitanjeAnswer, SpajalicaPitanjeEntity, SpajalicaPitanjeQuestion, Integer> {
     
     private final SpajalicaPitanjeEntityRepository spajalicaPitanjeEntityRepository;
-    private final UsersService usersService;
     
     public SpajalicaQuestionServiceImpl(SpajalicaPitanjeEntityRepository spajalicaPitanjeEntityRepository, ModelMapper modelMapper, UsersService usersService) {
         super(spajalicaPitanjeEntityRepository, modelMapper, SpajalicaPitanjeQuestion.class, usersService);
         this.spajalicaPitanjeEntityRepository = spajalicaPitanjeEntityRepository;
-        this.usersService = usersService;
     }
     
     @Override
@@ -79,6 +73,11 @@ public class SpajalicaQuestionServiceImpl extends QuestionServiceImpl<SpajalicaP
         return checkPair(questionEntity, answer.getSpojkaLijeva(), answer.getSpojkaDesna());
     }
     
+    @Override
+    public Integer findTacanOdgovorById(Integer questionId) {
+        return null;
+    }
+    
     public Boolean checkPair(SpajalicaPitanjeEntity questionEntity, String spojkaLijeva, String spojkaDesna) {
         
         System.out.println("Checking Pair: " + spojkaLijeva + " - " + spojkaDesna);
@@ -95,22 +94,4 @@ public class SpajalicaQuestionServiceImpl extends QuestionServiceImpl<SpajalicaP
                 .anyMatch(pair -> spojkaLijeva.equals(pair.getLeft()) && spojkaDesna.equals(pair.getRight()));
     }
     
-    @Override
-    public AnswerResponse checkAnswer(@RequestBody SpajalicaPitanjeAnswer userAnswer) {
-        boolean isCorrect = isCorrectAnswer(userAnswer.getId(), userAnswer);
-        
-        AnswerResponse response = new AnswerResponse();
-        response.setIsCorrect(isCorrect);
-        
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        String username = authentication.getName();
-        
-        if (isCorrect) {
-            usersService.incrementScore(username);
-        }
-        
-        response.setScore(usersService.getUserScore(username));
-        
-        return response;
-    }
 }

@@ -12,10 +12,9 @@ import org.modelmapper.ModelMapper;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.RequestBody;
 
 @Service
-public class SingleChoiceQuestionServiceImpl extends QuestionServiceImpl<SingleChoicePitanjeAnswer, SingleChoicePitanjeEntity, SingleChoicePitanjeQuestion> {
+public class SingleChoiceQuestionServiceImpl extends QuestionServiceImpl<SingleChoicePitanjeAnswer, SingleChoicePitanjeEntity, SingleChoicePitanjeQuestion, Integer> {
     
     private final SingleChoicePitanjeEntityRepository singleChoicePitanjeEntityRepository;
     private final UsersService usersService;
@@ -32,26 +31,12 @@ public class SingleChoiceQuestionServiceImpl extends QuestionServiceImpl<SingleC
         if (correctAnswer == null) {
             throw new NotFoundException("No questions available");
         }
-        return correctAnswer.equals(userAnswer.getTacanOdgovor());
+        return correctAnswer.equals(userAnswer.getOdgovorIgraca());
     }
     
     @Override
-    public AnswerResponse checkAnswer(@RequestBody SingleChoicePitanjeAnswer userAnswer) {
-        boolean isCorrect = isCorrectAnswer(userAnswer.getId(), userAnswer);
-        
-        AnswerResponse response = new AnswerResponse();
-        response.setIsCorrect(isCorrect);
-        
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        String username = authentication.getName();
-        
-        if (isCorrect) {
-            usersService.incrementScore(username);
-        }
-        
-        response.setScore(usersService.getUserScore(username));
-        
-        return response;
+    public Integer findTacanOdgovorById(Integer questionId){
+        return singleChoicePitanjeEntityRepository.findTacanOdgovorById(questionId);
     }
     
 }

@@ -14,8 +14,12 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 import javax.sql.DataSource;
+import java.util.Arrays;
 
 
 @Configuration
@@ -29,6 +33,21 @@ public class SecurityConfig {
         this.dataSource = dataSource;
     }
     
+    @Bean
+    public CorsConfigurationSource corsConfigurationSource() {
+        CorsConfiguration configuration = new CorsConfiguration();
+        configuration.setAllowedOrigins(Arrays.asList("http://localhost:5173")); // Frontend origin
+        configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
+        configuration.setAllowedHeaders(Arrays.asList("Authorization", "Content-Type", "X-Auth-Token"));
+        configuration.setExposedHeaders(Arrays.asList("X-Auth-Token"));
+        configuration.setAllowCredentials(true);
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        source.registerCorsConfiguration("/**", configuration);
+        return source;
+    }
+
+    
+    
     @Autowired
     public void configAuthentication(AuthenticationManagerBuilder authenticationManagerBuilder) throws Exception {
         authenticationManagerBuilder.jdbcAuthentication().passwordEncoder(new BCryptPasswordEncoder())
@@ -40,36 +59,26 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
+                .cors().and()
                 .authorizeHttpRequests(authorizeRequests ->
                         authorizeRequests
-                                .requestMatchers("/sign-in/**").permitAll()
+                                .requestMatchers("/sign-in/**", "/users-play/login").permitAll() // "/login" here
                                 .requestMatchers(HttpMethod.GET, "/admins-management/**").hasAnyAuthority("1")
                                 .requestMatchers(HttpMethod.GET, "/users-play/**").hasAnyAuthority("2")
                                 .anyRequest().authenticated()
                 )
-               //httpBasic i csrf().disable ako zelim da imam basic authentification. formLogin je drugi tip autentifikacije
-                //U Postman-u se pod Authorization bira Basic Auth, i unese username i password.
                 .httpBasic(Customizer.withDefaults())
                 .csrf().disable()
-
-/*                //kada .csrf disejblujem, onda prolazi request samo sa username i password u In the 'Body' tab, select x-www-form-urlencoded.
-                http.csrf(csrf -> csrf.disable()).
-                        formLogin(formLogin -> formLogin
-                        .successHandler(customAuthenticationSuccessHandler()));*/
-                
                 .exceptionHandling(ex -> ex.accessDeniedHandler(new CustomAccessDeniedHandler()))
                 .headers(headers -> {
                     headers.frameOptions().sameOrigin();
                 })
-                
                 .logout(logout -> logout
                         .logoutUrl("/logout")
                         .logoutSuccessUrl("/sign-in")
                         .invalidateHttpSession(true)
                         .deleteCookies("JSESSIONID")
                 );
-                
-        
         
         return http.build();
     }

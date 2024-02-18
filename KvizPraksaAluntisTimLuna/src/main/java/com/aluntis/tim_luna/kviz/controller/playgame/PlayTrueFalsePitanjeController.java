@@ -2,7 +2,6 @@ package com.aluntis.tim_luna.kviz.controller.playgame;
 
 import com.aluntis.tim_luna.kviz.base.CrudController;
 import com.aluntis.tim_luna.kviz.base.QuestionService;
-import com.aluntis.tim_luna.kviz.models.entities.TrueFalsePitanjeEntity;
 import com.aluntis.tim_luna.kviz.models.questions.*;
 import com.aluntis.tim_luna.kviz.services.TrueFalsePitanjeService;
 import org.springframework.web.bind.annotation.*;
@@ -13,11 +12,9 @@ import org.springframework.web.bind.annotation.*;
 public class PlayTrueFalsePitanjeController extends CrudController<Integer, TrueFalsePitanjeAnswer, TrueFalsePitanjeQuestion> {
     
     
-    private final QuestionService<TrueFalsePitanjeAnswer, TrueFalsePitanjeEntity, TrueFalsePitanjeQuestion> questionService;
+    private final QuestionService<TrueFalsePitanjeAnswer, TrueFalsePitanjeQuestion> questionService;
     
-    public PlayTrueFalsePitanjeController(TrueFalsePitanjeService trueFalsePitanjeService, QuestionService<TrueFalsePitanjeAnswer,
-            TrueFalsePitanjeEntity,
-            TrueFalsePitanjeQuestion> questionService){
+    public PlayTrueFalsePitanjeController(TrueFalsePitanjeService trueFalsePitanjeService, QuestionService<TrueFalsePitanjeAnswer, TrueFalsePitanjeQuestion> questionService){
         super(trueFalsePitanjeService, TrueFalsePitanjeQuestion.class);
         this.questionService = questionService;
     }

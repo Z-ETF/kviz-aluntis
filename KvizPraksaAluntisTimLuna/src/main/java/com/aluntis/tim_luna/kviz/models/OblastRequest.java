@@ -7,5 +7,5 @@ public class OblastRequest {
     
     private String naziv;
     private String opis;
-    private Byte aktivno;
+    private Boolean aktivno;
 }

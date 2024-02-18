@@ -9,4 +9,8 @@ public interface UsersService extends CrudService<Integer>{
     void incrementScore(String username);
     Integer getUserScore(String username);
     UsersInformation resetUserScore(UsersScore usersScore);
+    
+    // In UsersService.java
+    boolean validateCredentials(String username, String password);
+    
 }

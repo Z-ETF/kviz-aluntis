@@ -22,7 +22,7 @@ public class OblastEntity implements BaseEntity<Integer> {
     private String opis;
     @Basic
     @Column(name = "aktivno", nullable = false)
-    private Byte aktivno;
+    private Boolean aktivno;
     @OneToMany(mappedBy = "oblast")
     @JsonIgnore
     private List<MultipleChoicePitanjeEntity> multipleChoicePitanje;
